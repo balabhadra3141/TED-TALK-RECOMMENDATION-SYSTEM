@@ -4,3 +4,6 @@ matplotlib
 seaborn
 jupyter
 scikit-learn
+scipy
+joblib
+streamlit>=1.36

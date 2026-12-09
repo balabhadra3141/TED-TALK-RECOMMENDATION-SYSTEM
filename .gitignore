@@ -1,5 +1,7 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/**
+__pycache__/
+*.py[cod]
 
 # virtual environment
 .venv/
@@ -13,7 +15,38 @@ venv/
 
 # Large processed data (data/processed/processed_data.md is committed)
 data/processed/*
+data/interaction/*
 !data/processed/processed_data.md
+!data/interaction/interaction_data.md
 
 # Original Tasks
 TED talk tasks.docx
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Test / type-check / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit secrets (keep config files, never commit credentials)
+.streamlit/secrets.toml
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
