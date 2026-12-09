@@ -8,15 +8,15 @@ Validate the completed TED Talks Recommendation System end to end, harden the St
 
 | Item | Value |
 |---|---|
-| Entry point | `app.py` — 4 sidebar modes |
+| Entry point | `app.py` - 4 sidebar modes |
 | Runtime | Python 3.11.9 (Windows 11) |
 | Streamlit | 1.68.0 (`requirements.txt` pins `streamlit>=1.36`) |
 | Data stack | pandas 3.1.2, NumPy 2.4.6, scikit-learn 1.9.1, SciPy 1.17.1 |
 | Test harness | `streamlit.testing.v1.AppTest` (headless script execution) |
-| Catalogue | `data/processed/ted_talks_cleaned.csv` — 4,005 × 16 |
+| Catalogue | `data/processed/ted_talks_cleaned.csv` - 4,005 × 16 |
 | CB artefacts | `tfidf_matrix_exp3.npz` (4,005 × 23,643), `cosine_sim_exp3.npy` (4,005 × 4,005), `tfidf_vectorizer_exp3.joblib` |
-| CF bundle | `cf_model.joblib` — 500 users × 200 talks, `k = 20` |
-| Interactions | `data/interaction/user_interactions.csv` — 9,778 ratings (90.22% sparse) |
+| CF bundle | `cf_model.joblib` - 500 users × 200 talks, `k = 20` |
+| Interactions | `data/interaction/user_interactions.csv` - 9,778 ratings (90.22% sparse) |
 | Repository | `https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM` |
 | Local deployment | `streamlit run app.py` → `http://localhost:8501` |
 
@@ -48,7 +48,7 @@ Every scenario below was executed through `AppTest` in a single automated run; `
 | Content-based | HTML / special characters | Escaped by `html.escape`; no markup injection | PASS |
 | Content-based | `top_n = 1` / `20` | 1 card / 20 cards | PASS |
 | Hybrid | Idle state | Info: "Enter a seed talk to start." | PASS |
-| Hybrid | Valid seed | 3 tabs — Content (CB), Collaborative (CF), Hybrid — 5 + 5 + 5 cards | PASS |
+| Hybrid | Valid seed | 3 tabs - Content (CB), Collaborative (CF), Hybrid - 5 + 5 + 5 cards | PASS |
 | Hybrid | α = 0.0 / 0.5 / 1.0 | 15 cards at every extreme; ranking shifts from CF to CB as α rises | PASS |
 | Hybrid | `top_n = 2` | 2 + 2 + 2 cards, ranks restart at 1 per tab | PASS |
 | Hybrid | Users `U0001`, `U0124`, `U0500` | Same layout, different scores and titles per user | PASS |
@@ -79,7 +79,7 @@ Additional invariants checked:
 - All predicted scores stayed inside the valid rating range **[1, 5]** after clipping.
 - Every returned `talk_id` merged to a real title in the catalogue (0 nulls).
 - Coupling between the seed and the results is correct: `do schools kill creativity` returns education talks, while `averting the climate crisis` returns climate talks.
-- The hybrid blend behaves as specified — at α = 1.0 the top result is the strongest CB neighbour, at α = 0.0 the CF prediction dominates.
+- The hybrid blend behaves as specified - at α = 1.0 the top result is the strongest CB neighbour, at α = 0.0 the CF prediction dominates.
 
 ## Integration Checks
 
@@ -121,21 +121,21 @@ All 24 relative links in `README.md` were programmatically verified to resolve t
 
 | Step | Status |
 |---|---|
-| Local execution | **Verified** — `streamlit run app.py` serves the app; health endpoint returns `ok` |
-| Dependency manifest | **Complete** — `pip install -r requirements.txt` reproduces the environment |
-| Repository | **Ready** — full source, notebooks, reports and documentation committed |
-| Hosted deployment | **Prepared, URL pending** — see limitation below |
+| Local execution | **Verified** - `streamlit run app.py` serves the app; health endpoint returns `ok` |
+| Dependency manifest | **Complete** - `pip install -r requirements.txt` reproduces the environment |
+| Repository | **Ready** - full source, notebooks, reports and documentation committed |
+| Hosted deployment | **Prepared, URL pending** - see limitation below |
 
 The intended host is **Streamlit Community Cloud** (main file `app.py`, Python from `requirements.txt`). The blocker is artefact size, not code: `ted_talks_cleaned.csv` (117 MB) and `cosine_sim_exp3.npy` (122 MB) exceed GitHub's 100 MB per-file limit and are deliberately gitignored, so a plain repository clone does not contain the models. Two supported paths:
 
-1. **Git LFS** — track `data/processed/*.csv`, `*.npz`, `*.npy` and `*.joblib` with LFS, then deploy from the repository.
-2. **External artefact storage** — upload the artefacts to object storage and add a small download step to `src/loaders.py`.
+1. **Git LFS** - track `data/processed/*.csv`, `*.npz`, `*.npy` and `*.joblib` with LFS, then deploy from the repository.
+2. **External artefact storage** - upload the artefacts to object storage and add a small download step to `src/loaders.py`.
 
 Until one of these is completed the hosted URL cannot be published; the application itself is fully functional locally and through `AppTest`.
 
 ## Observations
 
-- **Testing paid off immediately.** The slider/tab mismatch was invisible in the happy-path check but surfaced once card counts were compared across tabs — proof that counting outputs, not just confirming "no exception", catches real UX bugs.
+- **Testing paid off immediately.** The slider/tab mismatch was invisible in the happy-path check but surfaced once card counts were compared across tabs - proof that counting outputs, not just confirming "no exception", catches real UX bugs.
 - **Input hardening is cheap and effective.** Stripping whitespace and truncating the echoed query removed two rough edges without touching model behaviour.
 - **The integration is thin by design.** `app.py` only orchestrates inputs, caching and rendering, so all model verification could be done directly against `src/` functions as well as through the UI.
 - **Recommendations are consistent across users.** Five different profiles all produced 10 unseen, in-range, correctly titled talks, which confirms the CF path is wired to the real matrix rather than a static list.

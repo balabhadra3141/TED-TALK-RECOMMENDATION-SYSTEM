@@ -2,7 +2,7 @@
 
 ## Objective
 
-Build the user-facing application for the TED Talks Recommendation System. This task integrates the completed backend models — Content-Based (Task 6), Collaborative Filtering (Task 8) and Hybrid (Task 9) — into a single Streamlit interface, handles invalid inputs gracefully, and serves both cold-start and personalised recommendation modes with clear metadata and scoring.
+Build the user-facing application for the TED Talks Recommendation System. This task integrates the completed backend models - Content-Based (Task 6), Collaborative Filtering (Task 8) and Hybrid (Task 9) - into a single Streamlit interface, handles invalid inputs gracefully, and serves both cold-start and personalised recommendation modes with clear metadata and scoring.
 
 ## Setup / Inputs
 
@@ -10,10 +10,10 @@ Build the user-facing application for the TED Talks Recommendation System. This 
 |---|---|
 | Entry point | `app.py` |
 | Framework | Streamlit (tested on 1.68.0; `requirements.txt` pins `streamlit>=1.36`) |
-| Talks catalogue | `data/processed/ted_talks_cleaned.csv` — 4,005 × 16 |
+| Talks catalogue | `data/processed/ted_talks_cleaned.csv` - 4,005 × 16 |
 | CB artefacts | `tfidf_matrix_exp3.npz` (4,005 × 23,643), `cosine_sim_exp3.npy` (4,005 × 4,005), `tfidf_vectorizer_exp3.joblib` |
-| CF bundle | `cf_model.joblib` — `user_item` (500 × 200), `user_means` (500,), `sim_df` (500 × 500), `k = 20` |
-| Interactions | `data/interaction/user_interactions.csv` — 9,778 ratings (90.22% sparse) |
+| CF bundle | `cf_model.joblib` - `user_item` (500 × 200), `user_means` (500,), `sim_df` (500 × 500), `k = 20` |
+| Interactions | `data/interaction/user_interactions.csv` - 9,778 ratings (90.22% sparse) |
 | CF universe | 500 simulated users × 200 interacted talks |
 | Caching | `@st.cache_data` for talks + talk-id index; `@st.cache_resource` for CB and CF models |
 | Modes | 4, selected from the sidebar |
@@ -42,13 +42,13 @@ Large artefacts are loaded once per session and reused, so inference during inte
 | 3 | 🤝 Hybrid (existing user) | CB / CF / Hybrid lists for a simulated user and α slider |
 | 4 | 👤 Personalized (rate-10) | Onboarding profile from 10 ratings -> CB recommendations |
 
-### Mode 1 — 🏠 Home
+### Mode 1 - 🏠 Home
 Introduces the system and shows the headline metrics. It explains the three models and notes the Task 10 result that pure Content-Based (α = 1.0) wins at 90% sparsity.
 
-### Mode 2 — 🔍 Content-based (seed talk)
+### Mode 2 - 🔍 Content-based (seed talk)
 Designed for the cold-start problem. A typed title is resolved with exact then partial matching, falling back to `difflib` fuzzy matching, and scored with cosine similarity over the Task 6 Exp3 matrix (Title + Description + Tags). The seed talk is excluded and the top-N most similar talks are rendered as cards with CB scores.
 
-### Mode 3 — 🤝 Hybrid (existing user)
+### Mode 3 - 🤝 Hybrid (existing user)
 Allows users to test the full Task 6 + Task 8 integration. Users select one of the 500 simulated users, enter a seed talk and adjust the **α slider** (0.0–1.0). The app renders three lists in `st.tabs`: **Content (CB)**, **Collaborative (CF)** and **Hybrid**. The hybrid score uses the confidence-weighted formula from Task 9:
 
 ```
@@ -57,7 +57,7 @@ hybrid = α · CB_norm + (1 − α) · CF_norm · CF_conf,   CF_conf = min(n_rat
 
 Rated talks are removed before normalisation and duplicates are merged, so each talk receives a single combined score.
 
-### Mode 4 — 👤 Personalized (rate-10)
+### Mode 4 - 👤 Personalized (rate-10)
 A cold-start onboarding flow for users who are not in the simulated dataset. Users are shown 10 random TED Talks and rate them on a 1–5 scale, with a **🔄 Regenerate talks** button to draw a new set. On submit, the app builds a TF-IDF profile by averaging the vectors of talks rated ≥ 4 (falling back to the top-rated talk), L2-normalises it, and scores the whole catalogue to produce CB-only recommendations, excluding already-rated talks.
 
 **Justification:** Task 10 showed that at 90% sparsity pure Content-Based (α = 1.0) outperforms CF and the Hybrid model, so the profile-based CB approach is the most accurate choice for cold-start users.

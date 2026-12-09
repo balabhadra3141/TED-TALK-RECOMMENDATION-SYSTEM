@@ -1,8 +1,15 @@
-"""TED Talks Recommender — Task 11 Streamlit UI."""
+"""TED Talks Recommender - Task 11 Streamlit UI."""
 import streamlit as st
 import pandas as pd
 
-from src.loaders import load_talks, load_cb, load_cf, load_tid_to_idx
+# Notice ensure_artifacts is now imported
+from src.loaders import (
+    ensure_artifacts, 
+    load_talks, 
+    load_cb, 
+    load_cf, 
+    load_tid_to_idx
+)
 from src.cb import (
     recommend_cb,
     build_profile_vector_from_ratings,
@@ -302,7 +309,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---- Load everything once ----
+# ---- Ensure data exists (downloads from HF if missing), then load ----
+ensure_artifacts()
+
 talks = load_talks()
 vec, tfidf, cos, df_cb = load_cb()
 cf_model = load_cf()
@@ -359,7 +368,7 @@ if mode.startswith("🏠"):
         <div class="ted-hero">
           <div class="ted-hero-title">🎙️ TED Talks Recommendation System</div>
           <div class="ted-hero-tagline">
-            Find your next great idea — content-based, collaborative,
+            Find your next great idea - content-based, collaborative,
             and hybrid recommendations across {len(talks):,} talks.
           </div>
         </div>
@@ -376,14 +385,14 @@ if mode.startswith("🏠"):
     st.subheader("How it works")
     st.markdown(
         """
-- **Content-Based (Exp3)** — TF-IDF on *title + description + tags*, cosine similarity.
-- **Collaborative Filtering** — mean-centered user-based CF (k = 20 neighbours).
-- **Hybrid** — confidence-weighted blend of both:
+- **Content-Based (Exp3)** - TF-IDF on *title + description + tags*, cosine similarity.
+- **Collaborative Filtering** - mean-centered user-based CF (k = 20 neighbours).
+- **Hybrid** - confidence-weighted blend of both:
   `α·CB + (1−α)·CF·min(n_raters/5, 1)`.
 """
     )
     st.info(
-        "Task 10 evaluation showed pure CB wins at 90% sparsity — "
+        "Task 10 evaluation showed pure CB wins at 90% sparsity - "
         "the Personalized tab therefore builds your profile from "
         "ratings and serves CB-ranked recommendations directly. "
         "The Hybrid tab lets you experiment with the full blend."
@@ -394,7 +403,7 @@ if mode.startswith("🏠"):
 # =========================================================
 elif mode.startswith("🔍"):
     st.title("🔍 Content-based recommendations")
-    st.caption("Pick any of the 4,005 talks — no user history required.")
+    st.caption("Pick any of the 4,005 talks - no user history required.")
 
     seed = st.text_input(
         "Search a TED talk by title",
@@ -489,7 +498,7 @@ else:
     if not st.session_state.user_ratings:
         st.subheader("Rate a few talks so we can learn your taste")
         st.caption(
-            "No history needed — rate what you've seen. "
+            "No history needed - rate what you've seen. "
             "We'll build your profile from talks you rated 4 or 5."
         )
 
