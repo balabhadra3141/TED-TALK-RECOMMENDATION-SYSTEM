@@ -246,7 +246,7 @@ The app is deployed from this repository to **Streamlit Community Cloud**, with 
 3. Select the repository and set `app.py` as the main file.
 4. Click **Deploy**.
 
-📖 **Full step-by-step guide:** [`deployment.md`](deployment.md) — includes the one-time Hugging Face upload and troubleshooting.
+📖 **Full step-by-step guide:** [`deployment.md`](deployment.md) - includes the one-time Hugging Face upload and troubleshooting.
 
 🔁 **Copying this project into your own repository?** [`SYNC_GIT_GUIDE.md`](SYNC_GIT_GUIDE.md) shows how to clone the `balabhadra/deployment` branch into your own GitHub `main` and keep it synced with future updates.
 
