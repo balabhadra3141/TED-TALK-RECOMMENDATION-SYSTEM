@@ -7,6 +7,7 @@
   <a href="https://pandas.pydata.org"><img src="https://img.shields.io/badge/Pandas-2.2+-150458?logo=pandas&logoColor=white" alt="Pandas"></a>
   <a href="https://numpy.org"><img src="https://img.shields.io/badge/NumPy-1.26+-013243?logo=numpy&logoColor=white" alt="NumPy"></a>
   <a href="https://streamlit.io"><img src="https://img.shields.io/badge/Streamlit-1.36+-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit"></a>
+  <a href="https://ted-talks-recommendation.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Live Demo"></a>
   <a href="#"><img src="https://img.shields.io/badge/Status-Complete-brightgreen" alt="Status: Complete"></a>
   <a href="#"><img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg" alt="PRs Welcome"></a>
 </p>
@@ -23,7 +24,9 @@ This project processes **4,005 TED Talks** and recommends what to watch next usi
 - **Collaborative Filtering (User-Based, Mean-Centered)** - predicts ratings from the 500 simulated users' rating patterns with `k = 20` neighbours.
 - **Hybrid (Confidence-Weighted)** - blends both signals with `α · CB + (1 − α) · CF · min(n_raters / 5, 1)`.
 
-The final deliverable is a **Streamlit app with 4 modes** - Home, Content-Based, Hybrid, and Personalized (rate-10 onboarding) - **deployed on Streamlit Community Cloud**. Large artefacts are hosted on **Hugging Face Datasets** and fetched on demand, so the app runs without keeping 600 MB+ of data in the GitHub repository.
+The final deliverable is a **Streamlit app with 4 modes** - Home, Content-Based, Hybrid, and Personalized (rate-10 onboarding) - **live on [Streamlit Community Cloud](https://ted-talks-recommendation.streamlit.app/)**. Large artefacts are hosted on **Hugging Face Datasets** and fetched on demand, so the app runs without keeping 600 MB+ of data in the GitHub repository.
+
+> 🚀 **Try it live:** [ted-talks-recommendation.streamlit.app](https://ted-talks-recommendation.streamlit.app/)
 
 ### 🎬 Demo Preview - Content-Based Mode
 
@@ -204,7 +207,7 @@ data/
 
 ```bash
 # 1. Clone
-git clone https://github.com/springboardmentor098/TED-TALK-RECOMMENDATION-SYSTEM.git
+git clone https://github.com/balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM.git
 cd TED-TALK-RECOMMENDATION-SYSTEM
 
 # 2. Create and activate a virtual environment
@@ -240,6 +243,9 @@ Or open each notebook in Jupyter/VS Code and **Run All**. Notebook `03 → 06 �
 ### Deployment
 
 The app is deployed from this repository to **Streamlit Community Cloud**, with the large artifacts served by **Hugging Face Datasets**.
+
+- 🚀 **Live app:** [ted-talks-recommendation.streamlit.app](https://ted-talks-recommendation.streamlit.app/)
+- 📦 **Deployment repository:** [balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM](https://github.com/balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM) — synced from the `balabhadra/deployment` branch
 
 1. Push the code to GitHub **without** `data/processed/` - the large artifacts stay out of the repository.
 2. Log in to [Streamlit Community Cloud](https://share.streamlit.io/).
@@ -319,7 +325,7 @@ Supporting data docs: [`data/processed/processed_data.md`](data/processed/proces
 
 | Priority | Item | Description |
 |----------|------|-------------|
-| 🔥 High | **Deployment - Task 12** | Ship the app to Streamlit Community Cloud with the processed artifacts available |
+| ✅ Done | **Deployment - Task 12** | Live on [Streamlit Community Cloud](https://ted-talks-recommendation.streamlit.app/), served from the deployment repository with Hugging Face artifacts |
 | 🟡 Medium | **Semantic Search** | Sentence-BERT embeddings for meaning-level similarity beyond lexical TF-IDF |
 | 🟡 Medium | **Diversity Reranking** | Maximal Marginal Relevance (MMR) to avoid near-duplicate recommendations |
 | 🟢 Low | **Persistent Profiles** | Store user ratings so Personalized mode survives across sessions |
@@ -331,6 +337,8 @@ Supporting data docs: [`data/processed/processed_data.md`](data/processed/proces
 
 | Resource | Link |
 |----------|------|
+| **Live App** | [ted-talks-recommendation.streamlit.app](https://ted-talks-recommendation.streamlit.app/) |
+| **Deployment repository** | [balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM](https://github.com/balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM) |
 | **Dataset** | [TED Ultimate Dataset on Kaggle](https://www.kaggle.com/datasets/miguelcorraljr/ted-ultimate-dataset/data) |
 | **TED Talks** | [ted.com/talks](https://www.ted.com/talks) |
 | **TF-IDF reference** | [scikit-learn documentation](https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting) |

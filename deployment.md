@@ -2,6 +2,8 @@
 
 This guide explains how to host the TED Talks Recommender on **Streamlit Community Cloud**, using **Hugging Face Datasets** as remote storage for the large data artifacts.
 
+> **Reference deployment:** [ted-talks-recommendation.streamlit.app](https://ted-talks-recommendation.streamlit.app/) — deployed from [balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM](https://github.com/balabhadra3141/TED-TALK-RECOMMENDATION-SYSTEM).
+
 ## Prerequisites
 - A GitHub account (code pushed to a **public** repository).
 - A [Hugging Face](https://huggingface.co/) account.
